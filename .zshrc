@@ -151,3 +151,8 @@ bindkey "^[[B" history-search-forward
 if [[ -f "$HOME/.zshrc.local" ]]; then
     source "$HOME/.zshrc.local"
 fi
+
+# Keep new login shells at the top of a clean terminal.
+if [[ -o interactive && -o login && -z "$TMUX" ]]; then
+    printf '\033[H\033[2J\033[3J'
+fi

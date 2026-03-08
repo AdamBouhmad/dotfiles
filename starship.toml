@@ -45,6 +45,9 @@ style = "bold red"
 format = "[$symbol$version]($style) "
 symbol = "🐍 "
 style = "yellow bold"
+detect_extensions = []
+detect_files = []
+detect_folders = []
 
 [nodejs]
 format = "[$symbol($version )]($style)"
