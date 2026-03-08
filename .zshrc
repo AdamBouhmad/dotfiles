@@ -1,6 +1,11 @@
 # Path to your oh-my-zsh installation
 export ZSH="$HOME/.oh-my-zsh"
 
+# Homebrew (load early so plugins and completions see brewed tools)
+if [[ -x "/opt/homebrew/bin/brew" ]]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+
 # Theme
 ZSH_THEME=""
 
@@ -31,11 +36,6 @@ export EDITOR="nano"
 export BROWSER="open"
 export TERM="xterm-256color"
 
-# Homebrew
-if [[ -f "/opt/homebrew/bin/brew" ]]; then
-    eval "$(/opt/homebrew/bin/brew shellenv)"
-fi
-
 # Rust
 if [[ -f "$HOME/.cargo/env" ]]; then
     source "$HOME/.cargo/env"
@@ -54,13 +54,27 @@ if command -v zoxide &> /dev/null; then
 fi
 
 # Aliases
-alias ll="exa -la --git"
-alias ls="exa"
-alias cat="bat"
+if command -v eza &> /dev/null; then
+    alias ll="eza -la --git"
+    alias ls="eza"
+elif command -v exa &> /dev/null; then
+    alias ll="exa -la --git"
+    alias ls="exa"
+fi
+
+if command -v bat &> /dev/null; then
+    alias cat="bat"
+elif command -v batcat &> /dev/null; then
+    alias cat="batcat"
+fi
+
 alias grep="rg"
 alias find="fd"
-alias cd="z"
 alias top="htop"
+
+if command -v zoxide &> /dev/null; then
+    alias cd="z"
+fi
 
 # Git aliases
 alias gs="git status"
